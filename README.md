@@ -1,15 +1,15 @@
-# Delta — сайт-заглушка
+# Deltix — сайт-заглушка
 
-Статический сайт проекта Delta: тёмная тема, кнопки-заглушки загрузок для Windows, Linux, Termux и APK.
+Статический сайт проекта Deltix: тёмная тема, кнопки-заглушки загрузок для Windows, Linux, Termux и APK.
 
-- Сайт: https://maksim426.github.io/delta-site/
-- Репозиторий: https://github.com/Maksim426/delta-site
+- Сайт: https://maksim426.github.io/deltix-site/
+- Репозиторий: https://github.com/Maksim426/deltix-site
 - Хостинг: GitHub Pages (бесплатно, HTTPS, авто-деплой через GitHub Actions)
 
 ## Структура
 
 ```
-delta-site/
+deltix-site/
 ├── index.html                  # главная страница (тексты и ссылки редактируются здесь)
 ├── style.css                   # оформление
 ├── .nojekyll                   # отключить обработку Jekyll
@@ -22,7 +22,7 @@ delta-site/
 Отредактируй `index.html` / `style.css`, затем:
 
 ```bash
-cd "/home/maksim/Documents/Default Project/delta-site"
+cd "/home/maksim/Documents/Default Project/deltix-site"
 ./deploy.sh "обновил контент"
 ```
 
@@ -46,7 +46,7 @@ git add -A && git commit -m "update" && git push origin main
 на:
 
 ```html
-<a class="btn btn-download" href="https://github.com/Maksim426/delta-site/releases/latest/download/Delta-Setup.exe" data-platform="windows">Скачать</a>
+<a class="btn btn-download" href="https://github.com/Maksim426/deltix-site/releases/latest/download/Deltix-Setup.exe" data-platform="windows">Скачать</a>
 ```
 
 (убрать `aria-disabled`, поменять текст и `href`).
@@ -55,23 +55,23 @@ git add -A && git commit -m "update" && git push origin main
 
 Сам сайт лёгкий, а бинарники лучше хранить в **GitHub Releases**, а не в репозитории:
 
-1. Создай релиз: `gh release create v0.1.0 ./Delta-Setup.exe ./Delta-linux.tar.gz -t "Delta v0.1.0" -n "Первый релиз"`
+1. Создай релиз: `gh release create v0.1.0 ./Deltix-Setup.exe ./Deltix-linux.tar.gz -t "Deltix v0.1.0" -n "Первый релиз"`
 2. Постоянные ссылки вида:
-   `https://github.com/Maksim426/delta-site/releases/latest/download/<имя-файла>`
+   `https://github.com/Maksim426/deltix-site/releases/latest/download/<имя-файла>`
 3. Лимит GitHub: до 2 ГБ на один файл релиза (рекомендуется меньше).
 
-Альтернатива для больших объёмов — **Cloudflare R2** (бесплатно 10 ГБ хранения, без платы за исходящий трафик). Публичный доступ через custom domain, ссылки вида `https://files.твойдомен.ru/Delta-Setup.exe`. Аккаунт Cloudflare не подключён, поэтому сейчас не настроено.
+Альтернатива для больших объёмов — **Cloudflare R2** (бесплатно 10 ГБ хранения, без платы за исходящий трафик). Публичный доступ через custom domain, ссылки вида `https://files.твойдомен.ru/Deltix-Setup.exe`. Аккаунт Cloudflare не подключён, поэтому сейчас не настроено.
 
 ## Свой домен
 
 ### Вариант A. GitHub Pages
 
-1. Репозиторий → **Settings → Pages → Custom domain** → впиши домен (например `delta.example.com` или `delta.example.ru`) → **Save**.
+1. Репозиторий → **Settings → Pages → Custom domain** → впиши домен (например `deltix.example.com` или `deltix.example.ru`) → **Save**.
 2. У регистратора / в DNS:
 
-   **Поддомен** (`delta.example.ru`, `www.example.ru`):
+   **Поддомен** (`deltix.example.ru`, `www.example.ru`):
    ```
-   CNAME  delta  Maksim426.github.io
+   CNAME  deltix  Maksim426.github.io
    ```
 
    **Корневой домен** (`example.ru`):
@@ -93,16 +93,16 @@ git add -A && git commit -m "update" && git push origin main
 ### Вариант B. Cloudflare Pages (если позже захочешь)
 
 1. `npx wrangler login`
-2. `npx wrangler pages deploy . --project-name=delta-site`
-3. Cloudflare Dashboard → **Workers & Pages → delta-site → Custom domains → Set up a domain**.
-4. Деплой из Git: Connect to Git → репозиторий `delta-site`, build command пустой, output directory `/`.
+2. `npx wrangler pages deploy . --project-name=deltix-site`
+3. Cloudflare Dashboard → **Workers & Pages → deltix-site → Custom domains → Set up a domain**.
+4. Деплой из Git: Connect to Git → репозиторий `deltix-site`, build command пустой, output directory `/`.
 
 Бесплатный тариф Cloudflare Pages: 500 сборок/мес, неограниченный трафик и запросы для статики.
 
 ## Локальный просмотр
 
 ```bash
-cd "/home/maksim/Documents/Default Project/delta-site"
+cd "/home/maksim/Documents/Default Project/deltix-site"
 python3 -m http.server 8080
 # открыть http://localhost:8080
 ```

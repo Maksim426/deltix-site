@@ -14,5 +14,5 @@ fi
 
 git push origin main
 echo "Отправлено. Деплой запустится автоматически:"
-echo "https://github.com/Maksim426/delta-site/actions"
-echo "Сайт: https://maksim426.github.io/delta-site/"
+echo "https://github.com/Maksim426/deltix-site/actions"
+echo "Сайт: https://maksim426.github.io/deltix-site/"
